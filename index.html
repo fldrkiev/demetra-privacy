@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demetra — Privacy Policy</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2A1F18;
+    background: #F6EFE5;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  h1 { font-size: 1.85rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #E3D6C2; padding-bottom: 4px; }
+  h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+  p, li { font-size: 15px; }
+  a { color: #9C3F26; }
+  table { border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid #E3D6C2; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #FBF6EC; }
+  code { background: #FBF6EC; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  hr { border: 0; border-top: 1px solid #E3D6C2; margin: 28px 0; }
+  .meta { color: #5A4A3D; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">
+  <strong>Effective date:</strong> 26 April 2026 ·
+  <strong>App:</strong> Demetra (Period Tracker) ·
+  <strong>Contact:</strong> <a href="mailto:krystalhun97@gmail.com">krystalhun97@gmail.com</a>
+</p>
+
+<p>Demetra is a privacy-first menstrual cycle tracker. This document explains, in plain
+language, what data the app handles, where that data lives, and what we never do with it.</p>
+
+<hr />
+
+<h2>TL;DR</h2>
+<ul>
+  <li><strong>No accounts.</strong> You never create a username, password, or profile with us.</li>
+  <li><strong>No network calls.</strong> The app does not request the <code>INTERNET</code>
+    permission. It cannot reach the open internet, even if it wanted to. This is
+    enforced at the Android manifest level.</li>
+  <li><strong>No analytics, no advertising, no tracking SDKs.</strong> There is no
+    Firebase, no Google Analytics, no Crashlytics, no Facebook SDK, no AppsFlyer.</li>
+  <li>All your data stays on your phone, encrypted at rest with SQLCipher (AES-256)
+    using a key derived inside the Android Keystore. We do not have a server.</li>
+  <li>You can erase everything by uninstalling the app, or via Android system
+    settings &rarr; Apps &rarr; Demetra &rarr; Storage &rarr; Clear data.</li>
+</ul>
+
+<h2>What information the app handles</h2>
+<p>You can choose to log any combination of the following on your device:</p>
+<ul>
+  <li>Cycle data: start date, length, period length, regularity.</li>
+  <li>Profile basics: nickname, age, height, weight (all optional except cycle data
+    needed for predictions).</li>
+  <li>Daily logs: flow intensity, sexual activity, contraception, mood, symptoms
+    (default set + your custom symptoms), free-text notes, weight, body temperature.</li>
+  <li>Medical context: contraception type, conditions like PCOS / endometriosis /
+    thyroid disorder.</li>
+  <li>Notification preferences.</li>
+</ul>
+<p>This data is created by you, stored only on your device, and never transmitted off
+the device by Demetra.</p>
+
+<h2>Where the data is stored</h2>
+<ul>
+  <li>All structured data lives in a single encrypted SQLite database
+    (<code>harmona.db</code>) in the app's private storage.</li>
+  <li>The database is encrypted with <strong>SQLCipher 4</strong> using AES-256.</li>
+  <li>The encryption passphrase is generated on first launch and stored inside the
+    Android Keystore. The Keystore is hardware-backed on most modern devices, meaning
+    the key never leaves a secure element and cannot be extracted even by us.</li>
+  <li>The app does not write logs, crash reports, or analytics events to any remote
+    service.</li>
+</ul>
+
+<h2>Permissions we use</h2>
+<table>
+  <thead>
+    <tr><th>Permission</th><th>Why</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>POST_NOTIFICATIONS</code> (Android 13+)</td>
+      <td>To deliver the period and ovulation reminders you opt into in Settings.
+        We do not send any other kind of notification.</td>
+    </tr>
+  </tbody>
+</table>
+<p>We do <strong>not</strong> request:</p>
+<ul>
+  <li><code>INTERNET</code> — the app cannot reach the network at all.</li>
+  <li>Location, camera, microphone, contacts, calendar, or any file storage outside
+    our private sandbox.</li>
+</ul>
+
+<h2>Notifications</h2>
+<p>If you enable reminders in Settings, the app schedules local Android alarms that
+fire notifications on your device:</p>
+<ul>
+  <li>7 days before predicted period</li>
+  <li>3 days before predicted period</li>
+  <li>1 day before predicted period</li>
+  <li>on the predicted ovulation day</li>
+</ul>
+<p>The reminders are entirely local. No content of those notifications, and no fact
+that they fired, ever leaves your device. You can turn off any individual reminder,
+or disable all reminders, in Settings &rarr; Notifications.</p>
+
+<h2>Children</h2>
+<p>Demetra is not directed at children under 13. We do not knowingly collect data from
+children.</p>
+
+<h2>Data retention and deletion</h2>
+<p>Because we have no server, there is nothing for us to retain. Your data is retained
+exclusively on your device for as long as the app is installed. Removing the app, or
+clearing its data from Android system settings, deletes the database and the
+encryption key irrecoverably.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we ever change how the app handles data (for example, if a future Premium
+feature introduces an opt-in cloud backup or AI assistant), we will update this
+document and note the change date at the top. Any networked feature would be
+<strong>opt-in only</strong> and clearly disclosed before any data leaves the
+device.</p>
+
+<h2>Contact</h2>
+<p>Questions or concerns? Email
+<a href="mailto:krystalhun97@gmail.com">krystalhun97@gmail.com</a>.</p>
+
+<hr />
+
+<p class="meta"><em>Last updated: 26 April 2026.</em></p>
+
+</body>
+</html>
